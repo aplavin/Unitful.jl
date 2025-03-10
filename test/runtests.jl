@@ -1756,6 +1756,12 @@ Base.show(io::IO, ::MIME"text/plain", ::Foo) = print(io, "42.0")
     @test Base.alignment(stdout, 3.0dBm*s) == Base.alignment(stdout, 3.0) .+ (1, 7)
 end
 
+@testset "printf" begin
+    using Printf
+
+    @test (@sprintf "%f %d %.2f" 1.23u"m" 123.4u"km" 0.1234u"W") == "1.230000m 123km 0.12W"
+end
+
 @testset "DimensionError message" begin
     function errorstr(e)
         b = IOBuffer()
